@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Anchor Positioning</title>
+    <style>
+        dialog {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition:
+                opacity 0.4s ease,
+                transform 0.4s ease,
+                display 0.4s allow-discrete,
+                overlay 0.4s allow-discrete;
+        }
+
+        dialog[open] {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @starting-style {
+            dialog[open] {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+        }
+
+        dialog:not([open]) {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="document.querySelector('#popup').showModal()">Open Popup</button>
+    <dialog id="popup">
+        <h2>Hello, Developer!</h2>
+        <p>This popup uses @starting-style.</p>
+        <button onclick="this.closest('dialog').close()">Close</button>
+    </dialog>
+</body>
+
+</html>
