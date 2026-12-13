@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Corner Shape</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #101827;
+            font-family: Arial, sans-serif;
+            color: white;
+            display: grid;
+            place-items: center;
+        }
+
+        .container {
+            max-width: 850px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            padding: 35px 20px;
+            background: linear-gradient(135deg, #7928ca, #ff0080);
+            border-radius: 35px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .squircle {
+            corner-shape: squircle;
+        }
+
+        .bevel {
+            corner-shape: bevel;
+        }
+
+        .scoop {
+            corner-shape: scoop;
+        }
+
+        .notch {
+            corner-shape: notch;
+        }
+
+        @media (max-width: 550px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <h1>Explore CSS Corner Shapes</h1>
+
+        <div class="cards">
+            <div class="card squircle">
+                <h2>Squircle</h2>
+                <p>Smooth, superellipse corners.</p>
+            </div>
+
+            <div class="card bevel">
+                <h2>Bevel</h2>
+                <p>Angled, cut-off corners.</p>
+            </div>
+
+            <div class="card scoop">
+                <h2>Scoop</h2>
+                <p>Inward curved corners.</p>
+            </div>
+
+            <div class="card notch">
+                <h2>Notch</h2>
+                <p>Inward angular corners.</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
