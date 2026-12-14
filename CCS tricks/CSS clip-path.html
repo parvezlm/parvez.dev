@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Clip Path Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: min(900px, 100%);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            min-height: 180px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #7928ca, #ff0080, #00d4ff);
+        }
+
+        .circle {
+            clip-path: circle(45%);
+        }
+
+        .ellipse {
+            clip-path: ellipse(45% 35% at 50% 50%);
+        }
+
+        .triangle {
+            clip-path: polygon(50% 0,
+                    100% 100%,
+                    0 100%);
+        }
+
+        .polygon {
+            clip-path: polygon(50% 0,
+                    100% 35%,
+                    82% 100%,
+                    18% 100%,
+                    0 35%);
+        }
+
+        /* Hover reveal animation */
+
+        .reveal-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+            margin-top: 35px;
+            display: grid;
+            place-items: center;
+            background: #29364d;
+            border-radius: 16px;
+        }
+
+        .reveal-image {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #7928ca, #ff0080, #00d4ff);
+
+            clip-path: circle(0% at 50% 50%);
+            transition: clip-path 0.7s ease;
+        }
+
+        .reveal-card:hover .reveal-image,
+        .reveal-card:focus-within .reveal-image {
+            clip-path: circle(75% at 50% 50%);
+        }
+
+        .reveal-card h2 {
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 550px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-image {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <h1>CSS Clip Path Magic</h1>
+
+        <div class="cards">
+            <div class="card circle">
+                <h2>Circle</h2>
+            </div>
+
+            <div class="card ellipse">
+                <h2>Ellipse</h2>
+            </div>
+
+            <div class="card triangle">
+                <h2>Triangle</h2>
+            </div>
+
+            <div class="card polygon">
+                <h2>Polygon</h2>
+            </div>
+        </div>
+
+        <div class="reveal-card">
+            <div class="reveal-image"></div>
+            <h2>Hover to reveal!</h2>
+        </div>
+    </main>
+
+</body>
+
+</html>
