@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS is vs where</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            padding: 30px;
+        }
+
+        :is(.card, .article, .sidebar) h2 {
+            color: #a78bfa;
+            font-size: 24px;
+        }
+
+        :is(.card, .article, .sidebar) {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #202d43;
+            border-radius: 12px;
+        }
+
+        :where(.card, .article, .sidebar) h2 {
+            color: #a78bfa;
+            font-size: 24px;
+        }
+
+        /* Reusable library base style */
+        :where(.card, .article, .sidebar) h2 {
+            color: #6366f1;
+        }
+
+        /* Application-specific customization */
+        .card h2 {
+            color: #ec4899;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1>CSS Selector Magic</h1>
+
+        <section class="card">
+            <h2>Card Heading</h2>
+            <p>Testing CSS selector grouping.</p>
+        </section>
+
+        <section class="article">
+            <h2>Article Heading</h2>
+            <p>Cleaner selectors, better CSS.</p>
+        </section>
+
+        <section class="sidebar">
+            <h2>Sidebar Heading</h2>
+            <p>Less repetitive code.</p>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
